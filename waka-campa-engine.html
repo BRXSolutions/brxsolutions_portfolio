@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rental engine rebuild — Brix</title>
+  <meta name="description" content="Case study: replacing an off-the-shelf rental platform with an in-house booking and availability engine on n8n, GoHighLevel and GitHub Pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cs-hero { padding: clamp(3rem, 10vw, 6rem) 0 3rem; max-width: 820px; }
+    .cs-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+    .cs-meta li { list-style: none; border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+    .metric .n { font-family: "Fraunces", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .metric .l { color: var(--muted); font-size: .92rem; margin-top: .5rem; }
+    .prose { max-width: 720px; }
+    .prose p { color: var(--muted); }
+    .prose h3 { margin-top: 2rem; color: var(--text); }
+    .prose strong { color: var(--text); }
+    .pieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-top: 2rem; overflow-x: auto; }
+    .diagram svg { width: 100%; min-width: 560px; height: auto; display: block; }
+    .d-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .d-core { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); }
+    .d-t { fill: var(--text); font: 600 14px "Inter", sans-serif; }
+    .d-s { fill: var(--muted); font: 400 11.5px "Inter", sans-serif; }
+    .d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; opacity: .55; }
+    .back-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">BRX Solutions<span>.</span></a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn btn-small" href="booking.html">Book a call now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <a class="back-link" href="index.html">← Back to work</a>
+      <p class="eyebrow" style="margin-top:1rem">Case study · Booking &amp; availability engine</p>
+      <h1>Replacing a rental platform with an engine built around the business</h1>
+      <p class="lead">A campervan rental company was paying for an off-the-shelf booking platform that it had outgrown and could not change. I rebuilt the whole thing in-house — bookings, availability, allocation, agents and operations — on tools the company already owned, so it could leave the old platform with no loss of a single booking.</p>
+      <ul class="cs-meta">
+        <li>Role · Sole engineer</li>
+        <li>n8n</li>
+        <li>GoHighLevel</li>
+        <li>GitHub Pages</li>
+        <li>HTML / CSS / JS</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="metrics">
+        <div class="metric"><div class="n">~90</div><div class="l">campervans across three branches, live on the new engine</div></div>
+        <div class="metric"><div class="n">&lt;3s</div><div class="l">to build the season availability sheet, down from 40+ seconds and occasional crashes</div></div>
+        <div class="metric"><div class="n">0</div><div class="l">double-bookings or impossible moves across a rolling twelve-month plan</div></div>
+        <div class="metric"><div class="n">35 → 10</div><div class="l">bookings with no vehicle, after the allocation engine packed the fleet</div></div>
+      </div>
+    </section>
+
+    <section class="section prose">
+      <h2>The problem</h2>
+      <p>The business ran on a third-party rental platform that charged per month and decided how everything worked. Availability was a number with no way to see which vehicle it meant. Agents booked through a separate system. Operations chased paperwork by hand. Nothing could be changed without waiting on the vendor, and the data that mattered lived somewhere the team could not reach.</p>
+      <p>The brief was simple to say and hard to do: <strong>build our own, so we can quit the old platform today with no dependency on it</strong>, and lose nothing on the way across.</p>
+
+      <h3>What I built</h3>
+      <p>One engine with four faces, each for the people who use it, sharing a single source of truth for the fleet and the bookings.</p>
+      <div class="pieces">
+        <article class="card"><span class="tag">Customers</span><h3>Booking page</h3><p>A public booking flow with live, real availability, quoting and payment, feeding straight into the CRM.</p></article>
+        <article class="card"><span class="tag">Operations</span><h3>Admin portal</h3><p>A control room for the team: an availability calendar they can drag, bookings, quotes, cancellations, a payments ledger, out-of-service and fleet management.</p></article>
+        <article class="card"><span class="tag">Partners</span><h3>Agent portal &amp; API</h3><p>A portal and API that let partner agencies book directly and track their commission, replacing a paid third-party agent system.</p></article>
+        <article class="card"><span class="tag">On the ground</span><h3>Forms &amp; grooming portal</h3><p>Check-in, pick-up, drop-off and pre-hire forms captured against the right booking, with photos, so nothing is chased by hand.</p></article>
+      </div>
+
+      <h3>The hard part: the availability engine</h3>
+      <p>Counting free vehicles is easy. Deciding <strong>which</strong> vehicle each booking should get, a season ahead, is not. The engine allocates every booking to a real vehicle, drives vehicles between branches when there is enough free time before a hire, and reshuffles the whole fleet to pack it as tightly as possible, using class upgrades and relocations to fit more in. A hand-made allocation is always respected; everything else is the engine's to optimise. Every plan is checked by independent code before it is allowed to save, so a reshuffle can never create a clash.</p>
+
+      <h3>Making it reliable</h3>
+      <p>A live system that a team leans on has to look after itself. Building the season sheet was reading the same data hundreds of times and timing out; a rewrite took it from forty-plus seconds, with occasional out-of-memory failures, to under three. A watcher releases a vehicle automatically when a booking is abandoned, so capacity is never quietly held. A nightly job re-packs the fleet and only saves the plan if its own safety check passes. Every email the engine sends, every change the team makes and every form a customer submits is written to one audit trail.</p>
+
+      <h3>The migration</h3>
+      <p>Hundreds of live bookings had to come across and reconcile to the penny, with every customer-facing booking number preserved exactly, because customers already held them. Historical figures were written as they were originally served, never recalculated, so nothing a customer had already seen could change underneath them.</p>
+    </section>
+
+    <section class="section">
+      <h2>How it fits together</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 760 300" role="img" aria-label="Architecture diagram: booking pages and portals talk to an automation engine, which is the single source of truth and syncs with the CRM.">
+          <!-- left column: the four faces -->
+          <rect class="d-box" x="10" y="20" width="170" height="46" rx="10"/>
+          <text class="d-t" x="26" y="42">Booking page</text><text class="d-s" x="26" y="58">customers</text>
+          <rect class="d-box" x="10" y="86" width="170" height="46" rx="10"/>
+          <text class="d-t" x="26" y="108">Admin portal</text><text class="d-s" x="26" y="124">operations</text>
+          <rect class="d-box" x="10" y="152" width="170" height="46" rx="10"/>
+          <text class="d-t" x="26" y="174">Agent portal &amp; API</text><text class="d-s" x="26" y="190">partner agencies</text>
+          <rect class="d-box" x="10" y="218" width="170" height="46" rx="10"/>
+          <text class="d-t" x="26" y="240">Forms &amp; grooming</text><text class="d-s" x="26" y="256">on the ground</text>
+
+          <!-- lines to core -->
+          <path class="d-line" d="M180 43 C 260 43, 260 140, 300 140"/>
+          <path class="d-line" d="M180 109 C 255 109, 255 145, 300 145"/>
+          <path class="d-line" d="M180 175 C 255 175, 255 155, 300 155"/>
+          <path class="d-line" d="M180 241 C 260 241, 260 160, 300 160"/>
+
+          <!-- core engine -->
+          <rect class="d-core" x="300" y="96" width="190" height="108" rx="12"/>
+          <text class="d-t" x="322" y="134">Automation engine</text>
+          <text class="d-s" x="322" y="154">availability · allocation</text>
+          <text class="d-s" x="322" y="170">reshuffle · reconciliation</text>
+          <text class="d-s" x="322" y="186">single source of truth</text>
+
+          <!-- core to CRM -->
+          <path class="d-line" d="M490 150 C 545 150, 545 150, 580 150"/>
+          <rect class="d-box" x="580" y="96" width="170" height="108" rx="12"/>
+          <text class="d-t" x="598" y="140">CRM</text>
+          <text class="d-s" x="598" y="160">contacts, pipeline,</text>
+          <text class="d-s" x="598" y="176">messaging</text>
+        </svg>
+      </div>
+      <p class="muted" style="margin-top:1rem;font-size:.9rem">Front end on GitHub Pages. Automation and the booking data on n8n. CRM on GoHighLevel. The engine is the authority on availability; the CRM holds the customer relationship.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>The result</h2>
+      <p>The business owns its booking system outright. There is no per-month platform fee and no vendor deciding what is possible. The team sees exactly which vehicle each booking sits on, agents book themselves, operations see their forms the moment they arrive, and the fleet is packed tighter than the old platform ever managed. When something needs a person, the engine raises it; the rest runs while everyone sleeps.</p>
+      <div class="hero-actions">
+        <a class="btn" href="booking.html">See the live booking page →</a>
+        <a class="btn btn-ghost" href="index.html#contact">Talk about a project</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Brix · Built on GitHub Pages</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
